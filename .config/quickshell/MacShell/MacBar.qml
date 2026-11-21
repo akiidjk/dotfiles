@@ -3217,8 +3217,10 @@ Scope {
         function setHeight(px: int): void { root.islandHeight = px < 10 ? 0 : Math.min(48, px); }   // 0 = automatic
         function setOffset(px: int): void { root.islandOffset = Math.max(-root.barHeight, Math.min(40, px)); }   // -barHeight = screen top
         // a script's own activity, e.g. the zsh hook for long commands:  island notify "✓ make" "2m 13s" ""
+        // icon: a glyph, or an absolute image path (an app logo)
         function notify(title: string, sub: string, icon: string): void {
-            if (!root.islandSay({ kind: "notify", icon: icon || "\u{f120}", title: title, sub: sub, ms: 4000 }))
+            const pic = icon.startsWith("/");
+            if (!root.islandSay({ kind: "notify", icon: pic ? "\u{f120}" : (icon || "\u{f120}"), image: pic ? icon : "", title: title, sub: sub, ms: 4000 }))
                 Quickshell.execDetached(["notify-send", "-a", "macbar", title, sub]);
         }
     }

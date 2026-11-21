@@ -166,6 +166,8 @@ Only if you use Claude Code. The installer sets it up when it finds Claude Code,
 ```
 `claude-statusline.sh` writes the plan limits to `~/.cache/macshell/claude-limits.json`, then hands off to the [ponytail](https://github.com/DietrichGebert/ponytail) status line if you have that plugin. Turns shorter than `CLAUDE_ISLAND_MIN` seconds (20 by default) aren't reported.
 
+The same script also writes `~/.codex/hooks.json` for **Codex** (`UserPromptSubmit`/`Stop`/`PermissionRequest` → `claude-island.sh … codex`); trust them once with `/hooks` in Codex. **T3 Code** runs Claude and Codex itself, so it's covered by both, and the island shows the T3 Code logo for its turns. The logos live in `hypr-macshell/icons/`.
+
 ### Hyprplugin download
 ```bash
 sudo pacman -S cmake # Required for hyprpm
