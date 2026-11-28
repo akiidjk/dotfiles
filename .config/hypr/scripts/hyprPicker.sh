@@ -1,4 +1,7 @@
 #!/bin/sh
-hyprpicker --format hex | head -c -1 | wl-copy
-convert -size 100x100 xc:$(wl-paste) /tmp/color.png
-notify-send -i /tmp/color.png "Copied to your clipboard!" "$(wl-paste)"
+color=$(hyprpicker --format hex) || exit 0
+[ -n "$color" ] || exit 0   # Esc: nothing picked, keep the clipboard
+printf %s "$color" | wl-copy
+img=/tmp/hyprpicker-color.png
+magick -size 100x100 "xc:$color" "$img"
+notify-send -h boolean:suppress-sound:true -i "$img" "Copied to your clipboard!" "$color"

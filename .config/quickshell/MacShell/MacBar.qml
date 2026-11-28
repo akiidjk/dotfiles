@@ -4183,7 +4183,7 @@ Scope {
         "power", "upower", "battery", "udiskie", "udisks", "disks", "polkit", "systemd", "screenshot", "grim", "hyprland", "bluetooth", "blueman", "updates", "pacman"]
     function isSystemNotif(n) {
         var app = (n.appName || "").toLowerCase();
-        try { if (n.hints && (n.hints["sound-file"] || n.hints["sound-name"])) return false; } catch (e) {}
+        try { if (n.hints && (n.hints["sound-file"] || n.hints["sound-name"] || n.hints["suppress-sound"])) return false; } catch (e) {}
         return systemNotifApps.indexOf(app) >= 0;
     }
     function notifReceive(n) {
